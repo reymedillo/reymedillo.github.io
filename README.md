@@ -58,13 +58,16 @@ All content lives in `index.html`, split into commented sections (`<!-- Experien
 
 GitHub Pages can't process form submissions, so the **Get in touch** form posts to [Formspree](https://formspree.io/) (free plan: 50 submissions a month). `assets/js/contact.js` sends it in the background and shows a success or error message under the button.
 
-To turn it on:
+The live form is `https://formspree.io/f/xqpbdnzr`, set in the contact form's `action` in `index.html`. Submissions go to Formspree's **Submissions** tab and are emailed to the verified address on the account.
 
-1. Sign up at Formspree, create a form and copy its ID (the part after `/f/` in `https://formspree.io/f/abcdwxyz`).
-2. In `index.html`, replace `YOUR_FORM_ID` in the contact form's `action` with that ID.
-3. Push, then send a test message from the live site. Formspree asks you to confirm the first submission by email.
+To replace the form (for example with a new Formspree form):
 
-Until the ID is set, **Send Message** opens the visitor's email app with the message filled in, addressed to the email in the form's `data-fallback-email` attribute.
+1. Create the form in Formspree. When it asks **what you are collecting**, choose **Something Else**. A form set up with a different answer accepted every submission (`{"ok": true}`) but never showed or emailed any of them.
+2. Copy the form's ID (the part after `/f/`) and replace the ID in the contact form's `action` in `index.html`.
+3. Make sure the email address that receives submissions is verified in Formspree.
+4. Push, then send a test message from the live site. Check that it appears in Formspree's Submissions tab **and** arrives by email. An "ok" response alone doesn't prove delivery.
+
+If the `action` is ever set back to the `YOUR_FORM_ID` placeholder, **Send Message** opens the visitor's email app instead, with the message filled in and addressed to the form's `data-fallback-email`.
 
 Spam protection: the hidden `_gotcha` field is a honeypot that Formspree drops automatically. The `_subject` hidden field sets the email subject line.
 
