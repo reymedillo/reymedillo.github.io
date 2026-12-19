@@ -56,10 +56,17 @@ All content lives in `index.html`, split into commented sections (`<!-- Experien
 
 ## Contact form
 
-The form in the **Get in touch** section isn't connected yet, because GitHub Pages can't process form submissions. To enable it:
+GitHub Pages can't process form submissions, so the **Get in touch** form posts to [Formspree](https://formspree.io/) (free plan: 50 submissions a month). `assets/js/contact.js` sends it in the background and shows a success or error message under the button.
 
-1. Create a free form endpoint with a service such as [Formspree](https://formspree.io/).
-2. In `index.html`, replace `action="#"` on the contact form (marked with a `TODO` comment) with the endpoint URL.
+To turn it on:
+
+1. Sign up at Formspree, create a form and copy its ID (the part after `/f/` in `https://formspree.io/f/abcdwxyz`).
+2. In `index.html`, replace `YOUR_FORM_ID` in the contact form's `action` with that ID.
+3. Push, then send a test message from the live site. Formspree asks you to confirm the first submission by email.
+
+Until the ID is set, **Send Message** opens the visitor's email app with the message filled in, addressed to the email in the form's `data-fallback-email` attribute.
+
+Spam protection: the hidden `_gotcha` field is a honeypot that Formspree drops automatically. The `_subject` hidden field sets the email subject line.
 
 ## Deployment
 

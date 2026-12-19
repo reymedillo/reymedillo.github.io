@@ -8,8 +8,16 @@
 	<head>
 		<title>Rey Mark Medillo | Full Stack Developer</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Rey Mark Medillo - Full Stack Developer based in Western Australia. PHP, Golang, C#, JavaScript, AWS." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://reymedillo.github.io/" />
+		<meta property="og:title" content="Rey Mark Medillo | Full Stack Developer" />
+		<meta property="og:description" content="Full Stack Developer based in Western Australia. PHP, Golang, C#, JavaScript, AWS." />
+		<meta property="og:image" content="https://reymedillo.github.io/images/profile.png" />
+		<meta property="og:image:alt" content="Rey Mark Medillo" />
+		<meta name="twitter:card" content="summary" />
+		<link rel="canonical" href="https://reymedillo.github.io/" />
 		<link rel="icon" href="favicon.ico" sizes="any" />
 		<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 		<link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -293,25 +301,36 @@
 							<p>I'm always happy to talk about new opportunities, projects or collaborations.</p>
 							<div class="split style1">
 								<section>
-									<!-- TODO: set the form action to a form service endpoint (e.g. Formspree) to receive messages -->
-									<form method="post" action="#">
+									<!--
+										Contact form. Messages are delivered by Formspree (GitHub Pages can't process forms).
+										Replace YOUR_FORM_ID in the action below with your Formspree form ID.
+										Until then, "Send Message" opens the visitor's email app instead (see assets/js/contact.js).
+									-->
+									<form id="contact-form" method="post" action="https://formspree.io/f/YOUR_FORM_ID" data-fallback-email="rmmedillo@gmail.com">
 										<div class="fields">
 											<div class="field half">
 												<label for="name">Name</label>
-												<input type="text" name="name" id="name" />
+												<input type="text" name="name" id="name" autocomplete="name" maxlength="100" required />
 											</div>
 											<div class="field half">
 												<label for="email">Email</label>
-												<input type="email" name="email" id="email" />
+												<input type="email" name="email" id="email" autocomplete="email" maxlength="254" required />
 											</div>
 											<div class="field">
 												<label for="message">Message</label>
-												<textarea name="message" id="message" rows="5"></textarea>
+												<textarea name="message" id="message" rows="5" maxlength="5000" required></textarea>
+											</div>
+											<!-- Spam trap: hidden from people, bots tend to fill it in -->
+											<div class="field hp" aria-hidden="true">
+												<label for="website">Leave this empty</label>
+												<input type="text" name="_gotcha" id="website" tabindex="-1" autocomplete="off" />
 											</div>
 										</div>
+										<input type="hidden" name="_subject" value="New message from reymedillo.github.io" />
 										<ul class="actions">
-											<li><a href="" class="button submit">Send Message</a></li>
+											<li><button type="submit" class="primary">Send Message</button></li>
 										</ul>
+										<p class="form-status" role="status" aria-live="polite"></p>
 									</form>
 								</section>
 								<section>
@@ -356,6 +375,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script src="assets/js/contact.js"></script>
 
 	</body>
 </html>
