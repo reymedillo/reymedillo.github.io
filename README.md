@@ -56,9 +56,11 @@ All content lives in `index.html`, split into commented sections (`<!-- Experien
 
 ## Contact form
 
-GitHub Pages can't process form submissions, so the **Get in touch** form posts to [Formspree](https://formspree.io/) (free plan: 50 submissions a month). `assets/js/contact.js` sends it in the background and shows a success or error message under the button.
+GitHub Pages can't process form submissions, so the **Get in touch** form posts to [Formspree](https://formspree.io/). `assets/js/contact.js` sends it in the background and shows a success or error message under the button.
 
 The live form is `https://formspree.io/f/xqpbdnzr`, set in the contact form's `action` in `index.html`. Submissions go to Formspree's **Submissions** tab and are emailed to the verified address on the account.
+
+**Free plan limits:** Formspree's free plan allows **50 submissions a month**, counted across the whole account (all forms share it), and the dashboard shows only the last 30 days of submissions. That's plenty for a personal site; if it's ever not enough, upgrade the plan in Formspree. No code change is needed.
 
 To replace the form (for example with a new Formspree form):
 
